@@ -33,11 +33,17 @@ Feature: Product catalog
     When the shopper selects the "Price (high to low)" sorting option
     Then the products should be sorted by price descending
 
-  @details
-  Scenario: Shopper can view product details
+  @details @data-driven @regression
+  Scenario Outline: Shopper can view product details for catalog items
     Given the shopper is signed in with the standard demo account
-    When the shopper opens the "Sauce Labs Backpack" product
-    Then the "Sauce Labs Backpack" product details should be visible
+    When the shopper opens the "<product>" product
+    Then the "<product>" product details should be visible
+
+    Examples:
+      | product                   |
+      | Sauce Labs Backpack       |
+      | Sauce Labs Bike Light     |
+      | Sauce Labs Bolt T-Shirt   |
 
   @details
   Scenario: Shopper can return from product details
