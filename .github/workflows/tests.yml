@@ -20,7 +20,7 @@ jobs:
       - name: Install dependencies
         run: npm install --no-audit --no-fund
       - name: Emit dependency lockfile for initial repository setup
-        if: github.head_ref == 'feature/data-driven-regression' && hashFiles('package-lock.json') == ''
+        if: github.head_ref == 'feature/data-driven-regression'
         run: |
           node - <<'NODE'
           const fs = require('node:fs');
