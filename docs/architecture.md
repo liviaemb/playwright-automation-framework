@@ -1,25 +1,21 @@
-# Quality engineering framework
+# Quality engineering framework architecture
 
-## BDD approach
+Gherkin `.feature` scenarios are compiled into Playwright tests using `playwright-bdd`. Step definitions use typed fixtures and Page Objects; they share domain actions while each scenario gets a fresh isolated browser context.
 
-`playwright-bdd` generates native Playwright tests from human-readable Gherkin features. There is no extra imperative test suite duplicating the scenarios. Steps are reusable across authentication and catalog features. `@smoke`, `@positive`, `@negative`, `@sorting` and `@details` tags identify the behaviors.
+`config/env.yaml` defines only public demo accounts. `src/data/checkout-customer.ts` contains fictional checkout fields. Private or payment information must never enter repository fixtures, screenshots or Allure attachments.
 
-## Code organization
+## Responsibilities
 
-- `tests/features/` — business-level behavior specifications.
-- `tests/steps/` — Given/When/Then bindings and web-first assertions.
-- `src/pages/` — Page Object Model encapsulating selectors and interactions.
-- `src/fixtures/` — isolated page-object instances per scenario.
-- `src/config/` and `config/env.yaml` — typed config plus externalized public demo environment.
+- Features express intent (Given/When/Then), not selectors.
+- Steps bind intent to Page Objects and make web-first assertions.
+- Page Objects encapsulate selectors and actions.
+- Fixtures instantiate browser-specific page objects per test.
+- The CI pipeline runs four browser projects, generating Allure single-file and multi-file HTML, JUnit and Playwright diagnostics in one test run.
 
-Every scenario uses a fresh Playwright browser context. Dynamic sorting expectations are derived from the displayed catalog rather than fragile absolute product positions. UI tests do not rely on hardcoded delays.
+## Phase 3
 
-## Reporting
+Shopping cart: badge, multiple items, removal and continue shopping. Checkout: valid simulated order, missing fields and cancellation. Scenarios are independent and do not create real orders.
 
-Allure Report 3, Playwright HTML and JUnit consume the same execution. Each feature/scenario is capitalized; retries are attempts, not unique scenarios. CI artifacts preserve failure diagnostics for 14 days.
+## Next improvements
 
-## Scope and limitations
-
-The application is a public demo and can be temporarily unavailable. No payment or real user data is involved. Account names and passwords in env.yaml are publicly documented demonstration examples, not private secrets.
-
-Do not claim all WCAG criteria are covered by current tests. Future phases will add cart/checkout, more robust data strategies, negative edge cases and CI quality gates.
+Add deterministic dependency installation using a committed npm lockfile and `npm ci`. Later phases can add data-driven edge cases, regression tags and accessibility checks. Never overstate test coverage or real-world browser compatibility based only on CI results.
