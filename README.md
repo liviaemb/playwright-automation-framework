@@ -30,6 +30,7 @@ npm run typecheck
 npm run test:list
 npm test
 npm run report:allure
+npm run report:allure:single
 npm run report:allure:open
 ```
 
