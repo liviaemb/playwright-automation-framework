@@ -1,4 +1,5 @@
-import { test as base, expect } from "@playwright/test";
+import { test as base, createBdd } from "playwright-bdd";
+import { expect } from "@playwright/test";
 import { LoginPage } from "../pages/login-page.js";
 import { InventoryPage } from "../pages/inventory-page.js";
 
@@ -16,4 +17,5 @@ export const test = base.extend<Pages>({
   },
 });
 
+export const { Given, When, Then } = createBdd(test);
 export { expect };

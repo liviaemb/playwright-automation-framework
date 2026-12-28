@@ -1,4 +1,4 @@
-name: Playwright quality gates
+name: Playwright BDD and Allure
 
 on:
   pull_request:
@@ -11,7 +11,7 @@ permissions:
 jobs:
   validate:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -23,11 +23,18 @@ jobs:
         run: npm run lint
       - name: TypeScript
         run: npm run typecheck
-      - name: Install browsers
+      - name: Generate BDD tests
+        run: npm run bdd:generate
+      - name: List BDD executions
+        run: npm run test:list
+      - name: Install Playwright browsers
         run: npx playwright install --with-deps chromium firefox webkit
-      - name: Execute all Playwright projects
+      - name: Execute BDD scenarios across browsers
         run: npm test
-      - name: Upload test diagnostics
+      - name: Generate Allure HTML report
+        if: always() && hashFiles('allure-results/*-result.json') != ''
+        run: npm run report:allure
+      - name: Upload Playwright diagnostics
         if: always()
         uses: actions/upload-artifact@v4
         with:
@@ -35,5 +42,21 @@ jobs:
           path: |
             playwright-report/
             test-results/
+          if-no-files-found: warn
+          retention-days: 14
+      - name: Upload raw Allure results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: allure-results
+          path: allure-results/
+          if-no-files-found: warn
+          retention-days: 14
+      - name: Upload Allure Report 3
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: allure-report
+          path: allure-report/
           if-no-files-found: warn
           retention-days: 14

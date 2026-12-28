@@ -1,18 +1,23 @@
 # Framework architecture
 
-## Responsibilities
+## BDD layers
 
-**Page Objects** encapsulate selectors and user actions, not business assertions. **Fixtures** provide each test with isolated, typed page-object instances. **Tests** express user behavior and use Playwright web-first assertions. **Configuration** centralizes the public target origin. **Data** contains only fictional or documented demo accounts.
+Gherkin `.feature` files express business behavior using Given/When/Then. `playwright-bdd` generates native Playwright specs; the original imperative smoke spec is removed so it does not execute twice.
 
-The four Playwright projects share one smoke definition. They run independently, with a fresh browser context per test. Retries in CI are diagnostic and do not imply additional scenario definitions.
+The step definitions use typed Playwright fixtures. The page objects contain selectors and actions, not behavioral expectations. Assertions remain in the steps. Environment configuration is loaded from `config/env.yaml`, validated once and overridden with environment variables when needed.
 
-## Design decisions
+## Reporting and CI
 
-- Prefer stable `data-test` selectors when the demo offers them, otherwise accessible role/name locators.
-- Do not introduce Cucumber, data-driven abstractions, cross-test state or a custom reporting service before they are warranted.
-- Never store production credentials, real customer data or private API responses in the repository.
-- For flaky external demo availability, preserve the failure report and diagnose rather than blindly skipping assertions.
+Allure Report 3 consumes Playwright results from the same run, not from an additional Cucumber execution. Playwright HTML/JUnit and Allure are parallel reporters. Keep the feature name and scenario name human-readable and capitalized. Screenshots and traces are preserved on failure.
 
-## Phase 2
+## Test execution model
 
-Expand authentication positive/negative coverage and product catalog checks, add scenario-focused data structures, then revisit reporters and regression tags.
+One scenario × four Playwright browser projects = four expected executions. CI retries are attempts, not new test definitions. Use tagged scenarios (`@smoke`, `@authentication`) to group regression coverage.
+
+## Security
+
+`env.yaml` contains only publicly documented SauceDemo credentials. Private credentials must be injected from secure CI variables rather than checked in. Review diagnostic attachments before sharing.
+
+## Next phase
+
+Expand authentication positive/negative and product catalog behavior with dedicated Gherkin features and reusable domain steps, retaining data isolation and deterministic assertions.
