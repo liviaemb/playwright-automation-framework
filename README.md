@@ -1,69 +1,53 @@
 # Playwright Automation Framework
 
-A professional, behavior-driven Playwright + TypeScript test automation framework built for a QA Engineering portfolio.
+Behavior-driven automation for [SauceDemo](https://www.saucedemo.com/) using Playwright, TypeScript, Page Objects, typed fixtures and Allure Report 3.
 
-**System under test:** [SauceDemo](https://www.saucedemo.com/), a public demonstration storefront. This project is not affiliated with Sauce Labs.
+## Stack and coverage
 
-## Architecture
+- BDD/Gherkin features in `tests/features/`; Given/When/Then bindings in `tests/steps/`.
+- Validated `config/env.yaml` containing **only public demo credentials**, with environment-variable overrides.
+- Browser matrix: desktop Chromium, Firefox, WebKit and mobile Chromium.
+- Playwright HTML/JUnit and Allure Report 3 from **one test execution**.
+- Per-test isolation, screenshots and traces retained on failure.
 
-- **Gherkin:** real, executable `.feature` files using Given/When/Then.
-- **BDD engine:** `playwright-bdd` compiles scenarios into native Playwright tests; no duplicate scripted smoke test.
-- **Page Objects:** semantic/data-test selectors and user actions.
-- **Typed fixtures:** isolated, reusable page-object instances.
-- **Environment:** `config/env.yaml`, validated with the `yaml` parser, optional process-variable overrides.
-- **Reporting:** Allure Report 3, Playwright HTML/JUnit, screenshots and traces on failure.
-- **Execution matrix:** desktop Chromium, Firefox, WebKit and mobile Chromium.
+### Covered behavior
 
-## Get started
+Authentication: positive login, invalid credentials, locked user, missing password and logout.
 
-Use Node.js 24. Internet access is required to install dependencies, download browsers and reach SauceDemo.
+Product catalog: catalog size, sort order by name and price (both directions), product details and return navigation.
+
+Scenarios are independent. Each scenario is expected to execute once in each of the four browser projects, without duplicates. Test count and results are established by GitHub Actions, not estimated.
+
+## Run
+
+Prerequisites: Node.js 24, internet connectivity and browser dependencies.
 
 ```sh
 npm install
-npx playwright install chromium firefox webkit
+npx playwright install --with-deps chromium firefox webkit
 npm run lint
 npm run typecheck
 npm run test:list
 npm test
 npm run report:allure
+npm run report:allure:single
 npm run report:allure:open
 ```
 
-The first feature contains **one unique scenario** and expects **four browser executions**, not four separate scenarios. Actual pass/fail results are in GitHub Actions.
+`npm test` invokes `bddgen` before Playwright through `pretest`. Test reports are uploaded as CI artifacts. Use `npx playwright test --grep @smoke` after generating specs for a focused run.
 
-## Environment configuration
+## YAML
 
-Edit `config/env.yaml` to change the public test target:
+`config/env.yaml` defines a public target URL and three **demo-only** accounts: standard, locked and invalid. For a different environment, use `BASE_URL`, `TEST_ENV`, `DEMO_USERNAME` and `DEMO_PASSWORD`. Keep private credentials out of source control and diagnostic attachments.
 
-```yaml
-name: demo
-baseURL: https://www.saucedemo.com
-users:
-  standard:
-    username: standard_user
-    password: secret_sauce
-```
+## Architecture
 
-Only **public demo credentials** belong in version control. For real systems, omit credentials from YAML, use GitHub Secrets, and provide `DEMO_USERNAME` / `DEMO_PASSWORD` at runtime. Override the URL with `BASE_URL` and environment label with `TEST_ENV`.
+`src/pages/` contains UI interactions, `src/fixtures/` provides typed per-test dependencies, `src/config/` validates the test environment, and `tests/steps/` contains assertions and behavior definitions.
 
-## BDD organization
+See [docs/architecture.md](docs/architecture.md). This framework is not affiliated with Sauce Labs.
 
-- `tests/features/authentication.feature` — readable business scenario.
-- `tests/steps/authentication.steps.ts` — Given/When/Then step definitions.
-- `src/fixtures/test.ts` — reusable custom fixtures and BDD bindings.
-- `src/pages/` — Page Objects.
-- `src/config/environment.ts` — YAML parsing and configuration validation.
+## CI
 
-`npm test` runs `bddgen` through the pretest lifecycle before executing Playwright. `npm run test:list` regenerates and lists test cases.
+GitHub Actions runs lint, TypeScript, BDD generation, test discovery and browser tests, then generates/upload Allure HTML, raw results and Playwright artifacts. Results depend on external SauceDemo availability.
 
-## CI and evidence
-
-GitHub Actions runs lint, typecheck, Gherkin generation, scenario discovery, browser tests and Allure HTML generation. Download `allure-report`, `allure-results` or `playwright-diagnostics` from the workflow's Artifacts section.
-
-Never commit traces, reports, secrets or real customer data. Allure reports are private CI artifacts, not publicly hosted.
-
-## Limitations
-
-External service availability can fail independently of the framework. Do not claim an automated smoke scenario passed unless CI confirmed it. Phase 1 intentionally covers only login; later phases add catalog, cart, checkout and negative cases.
-
-Licensed under MIT; see [LICENSE](LICENSE).
+Next: cart and checkout E2E coverage, advanced data-driven regression and quality gates. Licensed under MIT.
