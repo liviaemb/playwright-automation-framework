@@ -4,7 +4,8 @@ import { appConfig } from "./src/config/environment.js";
 
 const testDir = defineBddConfig({
   features: "tests/features/**/*.feature",
-  steps: "tests/steps/**/*.ts",
+  steps: ["tests/steps/**/*.ts", "src/fixtures/test.ts"],
+  importTestFrom: "src/fixtures/test.ts",
 });
 
 export default defineConfig({
