@@ -1,23 +1,25 @@
-# Framework architecture
+# Quality engineering framework
 
-## BDD layers
+## BDD approach
 
-Gherkin `.feature` files express business behavior using Given/When/Then. `playwright-bdd` generates native Playwright specs; the original imperative smoke spec is removed so it does not execute twice.
+`playwright-bdd` generates native Playwright tests from human-readable Gherkin features. There is no extra imperative test suite duplicating the scenarios. Steps are reusable across authentication and catalog features. `@smoke`, `@positive`, `@negative`, `@sorting` and `@details` tags identify the behaviors.
 
-The step definitions use typed Playwright fixtures. The page objects contain selectors and actions, not behavioral expectations. Assertions remain in the steps. Environment configuration is loaded from `config/env.yaml`, validated once and overridden with environment variables when needed.
+## Code organization
 
-## Reporting and CI
+- `tests/features/` — business-level behavior specifications.
+- `tests/steps/` — Given/When/Then bindings and web-first assertions.
+- `src/pages/` — Page Object Model encapsulating selectors and interactions.
+- `src/fixtures/` — isolated page-object instances per scenario.
+- `src/config/` and `config/env.yaml` — typed config plus externalized public demo environment.
 
-Allure Report 3 consumes Playwright results from the same run, not from an additional Cucumber execution. Playwright HTML/JUnit and Allure are parallel reporters. Keep the feature name and scenario name human-readable and capitalized. Screenshots and traces are preserved on failure.
+Every scenario uses a fresh Playwright browser context. Dynamic sorting expectations are derived from the displayed catalog rather than fragile absolute product positions. UI tests do not rely on hardcoded delays.
 
-## Test execution model
+## Reporting
 
-One scenario × four Playwright browser projects = four expected executions. CI retries are attempts, not new test definitions. Use tagged scenarios (`@smoke`, `@authentication`) to group regression coverage.
+Allure Report 3, Playwright HTML and JUnit consume the same execution. Each feature/scenario is capitalized; retries are attempts, not unique scenarios. CI artifacts preserve failure diagnostics for 14 days.
 
-## Security
+## Scope and limitations
 
-`env.yaml` contains only publicly documented SauceDemo credentials. Private credentials must be injected from secure CI variables rather than checked in. Review diagnostic attachments before sharing.
+The application is a public demo and can be temporarily unavailable. No payment or real user data is involved. Account names and passwords in env.yaml are publicly documented demonstration examples, not private secrets.
 
-## Next phase
-
-Expand authentication positive/negative and product catalog behavior with dedicated Gherkin features and reusable domain steps, retaining data isolation and deterministic assertions.
+Do not claim all WCAG criteria are covered by current tests. Future phases will add cart/checkout, more robust data strategies, negative edge cases and CI quality gates.
