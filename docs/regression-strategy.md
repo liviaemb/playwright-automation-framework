@@ -20,4 +20,4 @@ Lint, strict TypeScript, BDD generation, test discovery and browser execution mu
 
 ## Dependencies
 
-A deterministic package-lock file is required for `npm ci`. It must be produced from the exact project manifest with npm, not fabricated. Until it is generated and committed, CI continues using `npm install` and should flag that limitation.
+The `package-lock.json` was generated from the real project manifest by npm in GitHub Actions and committed. CI uses `npm ci` and npm caching; it will fail when the lock and manifest disagree. Run `npm ci` locally for reproducible dependency installation.
