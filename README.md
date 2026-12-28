@@ -18,12 +18,13 @@ Behavior-driven automation for [SauceDemo](https://www.saucedemo.com/) using Pla
 Use Node.js 24, npm and internet access for SauceDemo and browser downloads.
 
 ```sh
-npm install
+npm ci
 npx playwright install --with-deps chromium firefox webkit
 npm run lint
 npm run typecheck
 npm run test:list
 npm test
+npm run test:regression
 npm run report:allure
 npm run report:allure:single
 ```
@@ -44,6 +45,6 @@ See [Architecture](docs/architecture.md) and [Regression strategy](docs/regressi
 
 ## CI
 
-GitHub Actions performs lint, strict typing, Gherkin generation, discovery, four-browser execution and Allure creation. Test status is confirmed by actual CI logs. The dependency lockfile and `npm ci` are required for fully reproducible builds and are tracked as follow-up until verified.
+GitHub Actions performs lint, strict typing, Gherkin generation, discovery, four-browser execution and Allure creation. Test status is confirmed by actual CI logs. Dependencies are pinned by the committed `package-lock.json`; GitHub Actions installs with `npm ci` and npm caching.
 
 MIT License.
