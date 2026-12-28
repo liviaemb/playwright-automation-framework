@@ -17,18 +17,9 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 24
+          cache: npm
       - name: Install dependencies
-        run: npm install --no-audit --no-fund
-      - name: Emit dependency lockfile for initial repository setup
-        if: github.head_ref == 'feature/data-driven-regression'
-        run: |
-          node - <<'NODE'
-          const fs = require('node:fs');
-          const content = fs.readFileSync('package-lock.json', 'utf8');
-          console.log('LOCKFILE_OUTPUT_BEGIN');
-          for (const line of content.split('\n')) console.log('LOCKFILE_OUTPUT_LINE:' + line);
-          console.log('LOCKFILE_OUTPUT_END');
-          NODE
+        run: npm ci --no-audit --no-fund
       - name: ESLint
         run: npm run lint
       - name: TypeScript
