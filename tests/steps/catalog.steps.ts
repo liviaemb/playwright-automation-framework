@@ -1,4 +1,4 @@
-import { Given, When, Then, expect } from "../../src/fixtures/test.js";
+import { When, Then, expect } from "../../src/fixtures/test.js";
 
 Then("the product catalog should contain six items", async ({ inventoryPage }) => {
   await expect(inventoryPage.inventoryItems).toHaveCount(6);
