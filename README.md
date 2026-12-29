@@ -52,7 +52,7 @@ See [Architecture](docs/architecture.md) and [Regression strategy](docs/regressi
 
 ## CI
 
-Pull requests and pushes to master run all 32 cases across four projects (128 executions). Mondays at 09:17 UTC, the scheduled job selects 15 regression cases (60 executions). The weekly badge gets its first result after the first scheduled run. Under Actions → Playwright BDD and Allure → Run workflow, choose full or regression for an on-demand run.
+Pull requests and pushes to master run all 32 cases across four projects (128 executions). Mondays at 10:00 Brasília time (13:00 UTC), the scheduled job selects 15 regression cases (60 executions). The weekly badge gets its first result after the first scheduled run. Under Actions → Playwright BDD and Allure → Run workflow, choose full or regression for an on-demand run.
 
 GitHub Actions performs lint, strict typing, Gherkin generation, discovery, four-browser execution and Allure creation. Test status is confirmed by actual CI logs. Dependencies are pinned by the committed `package-lock.json`; GitHub Actions installs with `npm ci` and npm caching.
 

@@ -2,7 +2,7 @@ name: Playwright BDD and Allure
 
 on:
   schedule:
-    - cron: '17 9 * * 1'
+    - cron: '0 13 * * 1'
   workflow_dispatch:
     inputs:
       scope:
