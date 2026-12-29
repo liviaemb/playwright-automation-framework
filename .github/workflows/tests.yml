@@ -1,6 +1,15 @@
 name: Playwright BDD and Allure
 
 on:
+  schedule:
+    - cron: '0 13 * * 1'
+  workflow_dispatch:
+    inputs:
+      scope:
+        description: Test suite
+        type: choice
+        options: [full, regression]
+        default: full
   pull_request:
   push:
     branches: [master]
@@ -12,9 +21,11 @@ jobs:
   validate:
     runs-on: ubuntu-latest
     timeout-minutes: 20
+    env:
+      TEST_SCOPE: ${{ github.event_name == 'schedule' && 'regression' || inputs.scope || 'full' }}
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
         with:
           node-version: 24
           cache: npm
@@ -24,17 +35,28 @@ jobs:
         run: npm run lint
       - name: TypeScript
         run: npm run typecheck
-      - name: Generate BDD tests
-        run: npm run bdd:generate
       - name: List BDD executions
         run: npm run test:list
       - name: Install Playwright browsers
         run: npx playwright install --with-deps chromium firefox webkit
       - name: Execute BDD scenarios across browsers
-        run: npm test
+        run: |
+          if [[ "$TEST_SCOPE" == regression ]]; then
+            npm run test:regression
+          else
+            npm test
+          fi
+      - name: Verify Allure run metadata
+        if: always() && hashFiles('allure-results/*-result.json') != ''
+        run: |
+          grep -Fx "Suite=$TEST_SCOPE" allure-results/environment.properties
+          grep -Fx "Commit=$GITHUB_SHA" allure-results/environment.properties
+          grep -Fx "Run=$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID" allure-results/environment.properties
       - name: Generate Allure HTML report
         if: always() && hashFiles('allure-results/*-result.json') != ''
-        run: npm run report:allure
+        run: |
+          npm run report:allure
+          test -s allure-report/index.html
       - name: Generate portable single-file Allure report
         if: always() && hashFiles('allure-results/*-result.json') != ''
         run: |
@@ -42,7 +64,7 @@ jobs:
           test -s allure-single-file/index.html
       - name: Upload portable Allure report
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: allure-single-file
           path: allure-single-file/index.html
@@ -50,7 +72,7 @@ jobs:
           retention-days: 14
       - name: Upload Playwright diagnostics
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: playwright-diagnostics
           path: |
@@ -60,7 +82,7 @@ jobs:
           retention-days: 14
       - name: Upload raw Allure results
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: allure-results
           path: allure-results/
@@ -68,7 +90,7 @@ jobs:
           retention-days: 14
       - name: Upload Allure Report 3
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: allure-report
           path: allure-report/

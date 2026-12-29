@@ -23,6 +23,7 @@ export default defineConfig({
   workers: process.env.CI ? 2 : undefined,
   reporter: [
     ["list"],
+    ["./src/reporters/quality.ts"],
     ["allure-playwright", { resultsDir: "allure-results", detail: false }],
     ["html", { outputFolder: "playwright-report", open: "never" }],
     ["junit", { outputFile: "test-results/junit.xml" }],
