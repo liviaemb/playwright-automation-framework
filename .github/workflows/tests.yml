@@ -46,6 +46,12 @@ jobs:
           else
             npm test
           fi
+      - name: Verify Allure run metadata
+        if: always() && hashFiles('allure-results/*-result.json') != ''
+        run: |
+          grep -Fx "Suite=$TEST_SCOPE" allure-results/environment.properties
+          grep -Fx "Commit=$GITHUB_SHA" allure-results/environment.properties
+          grep -Fx "Run=$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID" allure-results/environment.properties
       - name: Generate Allure HTML report
         if: always() && hashFiles('allure-results/*-result.json') != ''
         run: |

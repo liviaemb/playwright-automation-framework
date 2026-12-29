@@ -38,5 +38,6 @@ When("the shopper returns to the product catalog", async ({ inventoryPage }) => 
 
 Then("the {string} product details should be visible", async ({ page, inventoryPage }, name: string) => {
   await expect(page).toHaveURL(/\/inventory-item\.html\?id=\d+$/);
+  await expect(inventoryPage.backToProducts).toBeVisible();
   await expect(inventoryPage.productNames).toHaveText(name);
 });
