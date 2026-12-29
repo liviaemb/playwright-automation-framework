@@ -13,6 +13,8 @@ Behavior-driven automation for [SauceDemo](https://www.saucedemo.com/) using Pla
 - Four browser projects: desktop Chromium, Firefox and WebKit, and mobile Chromium.
 - Allure Report 3, Safari-compatible `allure-single-file`, Playwright HTML/JUnit, screenshots/traces for failures.
 
+- [Accessibility checks](docs/architecture.md#phase-5) with axe on login and catalog pages.
+
 ## Local commands
 
 Use Node.js 24, npm and internet access for SauceDemo and browser downloads.

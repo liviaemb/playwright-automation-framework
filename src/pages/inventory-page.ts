@@ -23,9 +23,14 @@ export class InventoryPage {
     });
   }
 
-  async logout(): Promise<void> {
-    await this.menuButton.click();
-    await this.logoutLink.click();
+  async logout(hasTouch: boolean): Promise<void> {
+    // SauceDemo applies hidden after the initial closing transition. Opening earlier can hide an open menu.
+    await this.page.locator('.bm-menu-wrap[aria-hidden="true"][hidden]').waitFor({ state: "attached" });
+    if (hasTouch) await this.menuButton.tap();
+    else await this.menuButton.click();
+    await this.logoutLink.waitFor({ state: "visible" });
+    if (hasTouch) await this.logoutLink.tap();
+    else await this.logoutLink.click();
   }
 
   async openProduct(name: string): Promise<void> {

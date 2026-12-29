@@ -28,8 +28,8 @@ When("the shopper submits the login form without a password", async ({ loginPage
   await loginPage.submitWithoutPassword(appConfig.users.standard.username);
 });
 
-When("the shopper logs out", async ({ inventoryPage }) => {
-  await inventoryPage.logout();
+When("the shopper logs out", async ({ inventoryPage, hasTouch }) => {
+  await inventoryPage.logout(hasTouch);
 });
 
 Then("the product catalog should be visible", async ({ page, inventoryPage }) => {
