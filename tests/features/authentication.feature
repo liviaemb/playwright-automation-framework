@@ -10,23 +10,24 @@ Feature: User authentication
     When the shopper signs in with the standard demo account
     Then the product catalog should be visible
 
-  @negative
-  Scenario: Incorrect credentials are rejected
+  @negative @data-driven @regression
+  Scenario Outline: Invalid login data displays the appropriate error
     Given the shopper opens the SauceDemo login page
-    When the shopper signs in with invalid demo credentials
-    Then the incorrect credentials error should be displayed
+    When the shopper signs in with account "<account>" and password mode "<passwordMode>"
+    Then the login form should display "<error>"
+
+    Examples:
+      | account  | passwordMode | error                              |
+      | empty    | valid        | Username is required               |
+      | standard | empty        | Password is required               |
+      | standard | incorrect    | Username and password do not match |
+      | invalid  | invalid      | Username and password do not match |
 
   @negative
   Scenario: Locked user cannot sign in
     Given the shopper opens the SauceDemo login page
     When the shopper signs in with the locked demo account
     Then the locked account error should be displayed
-
-  @negative
-  Scenario: Missing password is validated
-    Given the shopper opens the SauceDemo login page
-    When the shopper submits the login form without a password
-    Then the missing password error should be displayed
 
   @positive
   Scenario: Signed-in user can log out

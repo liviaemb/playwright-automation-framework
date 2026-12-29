@@ -32,3 +32,17 @@ Feature: Shopping cart
     When the shopper opens the cart
     And the shopper continues shopping
     Then the product catalog should be visible
+
+  @data-driven @regression
+  Scenario Outline: Different catalog products can be added to the cart
+    Given the shopper is signed in with the standard demo account
+    When the shopper adds the "<product>" product to the cart
+    And the shopper opens the cart
+    Then the cart should contain 1 products
+    And the cart should contain "<product>"
+
+    Examples:
+      | product                 |
+      | Sauce Labs Backpack     |
+      | Sauce Labs Bike Light   |
+      | Sauce Labs Bolt T-Shirt |

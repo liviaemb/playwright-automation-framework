@@ -2,49 +2,49 @@
 
 Behavior-driven automation for [SauceDemo](https://www.saucedemo.com/) using Playwright, TypeScript, Page Objects, typed fixtures and Allure Report 3.
 
-## Stack and coverage
+## Features and quality architecture
 
-- Executable BDD/Gherkin in `tests/features/`, reusable Given/When/Then steps in `tests/steps/`.
-- `config/env.yaml` stores only publicly documented demonstration credentials; environment overrides are available.
-- Desktop Chromium, Firefox, WebKit and mobile Chromium share the same scenario definitions.
-- Allure Report 3 (including Safari-friendly single-file HTML), Playwright HTML and JUnit consume a single test execution.
-- Screenshots and traces are retained on failure.
+- **Authentication:** positive and negative login, locked accounts, logout and data-driven login validation.
+- **Product catalog:** inventory, sorting, Scenario Outline product details and return navigation.
+- **Cart:** add/remove, multi-item behavior, badge and Scenario Outline item variations.
+- **Checkout:** fictional successful order, data-driven mandatory-field validation, cancellation.
+- Executable `tests/features/*.feature` files with Given/When/Then and `Scenario Outline / Examples`.
+- Typed fixtures, Page Object Model and validated `config/env.yaml` using only public demo credentials.
+- Four browser projects: desktop Chromium, Firefox and WebKit, and mobile Chromium.
+- Allure Report 3, Safari-compatible `allure-single-file`, Playwright HTML/JUnit, screenshots/traces for failures.
 
-### Features
+## Local commands
 
-- **User authentication:** successful login, invalid credentials, locked user, missing password, logout.
-- **Product catalog:** display, sorting by name and price, product details and return navigation.
-- **Shopping cart:** add/remove, badge count, multiple items and continue shopping.
-- **Checkout:** successful fictional purchase, required customer fields and cancellation.
-
-All tests use a fresh context. Cart and checkout scenarios use fictional data and the public test storefront only. No real orders, private accounts, payment data or contact information are involved.
-
-## Run
-
-Requires Node.js 24, browser installation and network access to SauceDemo.
+Use Node.js 24, npm and internet access for SauceDemo and browser downloads.
 
 ```sh
-npm install
+npm ci
 npx playwright install --with-deps chromium firefox webkit
 npm run lint
 npm run typecheck
 npm run test:list
 npm test
+npm run test:regression
 npm run report:allure
 npm run report:allure:single
-npm run report:allure:open
 ```
 
-`npm test` generates native Playwright tests from Gherkin first. A single-file Allure artifact, `allure-single-file`, is uploaded to GitHub Actions and can be opened directly in Safari by extracting its ZIP and opening `index.html`. The regular multi-file Allure site requires an HTTP server.
+Test discovery and execution from Gherkin share the same generated Playwright tests, without duplicate cases. Use `npx playwright test --grep @regression` or `--grep @smoke` after `npm run bdd:generate` for tagged runs.
 
-## Configuration
+## Config and security
 
-`config/env.yaml` selects the demo environment and user accounts. `BASE_URL`, `TEST_ENV`, `DEMO_USERNAME` and `DEMO_PASSWORD` override defaults. Never place private credentials into YAML or uploaded reports.
+`config/env.yaml` defines the public demo URL and publicly documented demo accounts. Use `BASE_URL`, `TEST_ENV`, `DEMO_USERNAME` and `DEMO_PASSWORD` for overrides; do not commit private credentials. Checkout contact data is fictional.
 
-## Architecture
+## Reporting
 
-Page Objects live in `src/pages/`; typed fixtures in `src/fixtures/`; scenario text in `tests/features/`; reusable step definitions in `tests/steps/`. See [docs/architecture.md](docs/architecture.md).
+From a GitHub Actions run, download **`allure-single-file`** and open its `index.html` directly on macOS/Safari. Standard `allure-report` requires serving over HTTP. Allure reports and diagnostics are private CI artifacts.
 
-GitHub Actions runs lint, TypeScript, BDD generation, browser tests and Allure reporting. A full passing count is only documented after the pipeline finishes successfully.
+## Documentation
 
-Licensed under MIT. Not affiliated with Sauce Labs.
+See [Architecture](docs/architecture.md) and [Regression strategy](docs/regression-strategy.md). This project is not affiliated with Sauce Labs.
+
+## CI
+
+GitHub Actions performs lint, strict typing, Gherkin generation, discovery, four-browser execution and Allure creation. Test status is confirmed by actual CI logs. Dependencies are pinned by the committed `package-lock.json`; GitHub Actions installs with `npm ci` and npm caching.
+
+MIT License.

@@ -15,29 +15,19 @@ Feature: Checkout
     When the shopper finishes the checkout
     Then the checkout confirmation should appear
 
-  @negative
-  Scenario: First name is required at checkout
+  @negative @data-driven @regression
+  Scenario Outline: Checkout validates mandatory customer fields
     Given the shopper is signed in with the standard demo account
     And the shopper has "Sauce Labs Backpack" in the cart
     When the shopper starts checkout
-    And the shopper continues with empty customer information
-    Then the checkout should show "First Name is required"
+    And the shopper submits customer details "<firstName>" "<lastName>" "<postalCode>"
+    Then the checkout should show "<error>"
 
-  @negative
-  Scenario: Last name is required at checkout
-    Given the shopper is signed in with the standard demo account
-    And the shopper has "Sauce Labs Backpack" in the cart
-    When the shopper starts checkout
-    And the shopper enters details without last name
-    Then the checkout should show "Last Name is required"
-
-  @negative
-  Scenario: Postal code is required at checkout
-    Given the shopper is signed in with the standard demo account
-    And the shopper has "Sauce Labs Backpack" in the cart
-    When the shopper starts checkout
-    And the shopper enters details without postal code
-    Then the checkout should show "Postal Code is required"
+    Examples:
+      | firstName | lastName | postalCode | error                  |
+      | empty     | Example  | 12345      | First Name is required |
+      | Taylor    | empty    | 12345      | Last Name is required  |
+      | Taylor    | Example  | empty      | Postal Code is required|
 
   Scenario: Checkout can be cancelled before customer information
     Given the shopper is signed in with the standard demo account

@@ -17,7 +17,8 @@
     "report:allure": "allure generate allure-results --clean",
     "report:open": "playwright show-report",
     "report:allure:open": "allure open allure-report --host 127.0.0.1",
-    "report:allure:single": "allure awesome allure-results --single-file --output allure-single-file"
+    "report:allure:single": "allure awesome allure-results --single-file --output allure-single-file",
+    "test:regression": "npm test -- --grep @regression"
   },
   "devDependencies": {
     "@playwright/test": "1.66.0",
