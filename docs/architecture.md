@@ -16,6 +16,12 @@ Gherkin `.feature` scenarios are compiled into Playwright tests using `playwrigh
 
 Shopping cart: badge, multiple items, removal and continue shopping. Checkout: valid simulated order, missing fields and cancellation. Scenarios are independent and do not create real orders.
 
-## Next improvements
+## Phase 4
 
-Add deterministic dependency installation using a committed npm lockfile and `npm ci`. Later phases can add data-driven edge cases, regression tags and accessibility checks. Never overstate test coverage or real-world browser compatibility based only on CI results.
+Scenario Outlines cover input variations across login, product details, cart and checkout. CI uses npm ci with a committed lockfile. The regression subset runs with npm run test:regression.
+
+## Phase 5
+
+Run `npm run test:accessibility` to scan the login screen and populated catalog with axe. The checks select WCAG A and AA rules through 2.2. Each scan attaches violations and incomplete checks to the Playwright report as `axe-findings.json`. Critical violations fail the scenario. Review other findings and incomplete checks manually, including keyboard and screen reader behavior. A passing scan does not establish WCAG conformance.
+
+Logout waits for the initial menu transition to set the hidden attribute, then uses taps on touch profiles and clicks on desktop. The test waits for the logout link to become visible before activating it.
