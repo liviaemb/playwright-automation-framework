@@ -1,5 +1,8 @@
 # Playwright Automation Framework
 
+[![Full suite](https://github.com/liviaemb/playwright-automation-framework/actions/workflows/tests.yml/badge.svg?branch=master&event=push)](https://github.com/liviaemb/playwright-automation-framework/actions/workflows/tests.yml?query=event%3Apush)
+[![Weekly regression](https://github.com/liviaemb/playwright-automation-framework/actions/workflows/tests.yml/badge.svg?event=schedule)](https://github.com/liviaemb/playwright-automation-framework/actions/workflows/tests.yml?query=event%3Aschedule)
+
 Behavior-driven automation for [SauceDemo](https://www.saucedemo.com/) using Playwright, TypeScript, Page Objects, typed fixtures and Allure Report 3.
 
 ## Features and quality architecture
@@ -39,13 +42,17 @@ Test discovery and execution from Gherkin share the same generated Playwright te
 
 ## Reporting
 
-From a GitHub Actions run, download **`allure-single-file`** and open its `index.html` directly on macOS/Safari. Standard `allure-report` requires serving over HTTP. Allure reports and diagnostics are private CI artifacts.
+From a GitHub Actions run, download **`allure-single-file`** and open its `index.html` directly on macOS/Safari. Standard `allure-report` requires serving over HTTP. Artifacts follow repository access rules and expire after 14 days. Review traces before sharing.
+
+The Actions summary separates expected, flaky, unexpected and skipped outcomes by project. Each test counts once across retries. Allure environment metadata identifies the suite, commit, trigger, runtime and workflow run.
 
 ## Documentation
 
 See [Architecture](docs/architecture.md) and [Regression strategy](docs/regression-strategy.md). This project is not affiliated with Sauce Labs.
 
 ## CI
+
+Pull requests and pushes to master run all 32 cases across four projects (128 executions). Mondays at 09:17 UTC, the scheduled job selects 15 regression cases (60 executions). The weekly badge gets its first result after the first scheduled run. Under Actions → Playwright BDD and Allure → Run workflow, choose full or regression for an on-demand run.
 
 GitHub Actions performs lint, strict typing, Gherkin generation, discovery, four-browser execution and Allure creation. Test status is confirmed by actual CI logs. Dependencies are pinned by the committed `package-lock.json`; GitHub Actions installs with `npm ci` and npm caching.
 
