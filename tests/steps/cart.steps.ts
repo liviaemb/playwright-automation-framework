@@ -31,7 +31,7 @@ Then("the cart badge should show {int} item", async ({ cartPage }, count: number
   await expect(cartPage.badge).toHaveText(String(count));
 });
 
-Then("the cart should contain {int} products", async ({ cartPage }, count: number) => {
+Then("the cart should contain {int} product(s)", async ({ cartPage }, count: number) => {
   await expect(cartPage.cartItems).toHaveCount(count);
 });
 

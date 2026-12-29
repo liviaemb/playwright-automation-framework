@@ -11,7 +11,7 @@ Feature: User authentication
     Then the product catalog should be visible
 
   @negative @data-driven @regression
-  Scenario Outline: Invalid login data displays the appropriate error
+  Scenario Outline: Login rejects account <account> with password mode <passwordMode>
     Given the shopper opens the SauceDemo login page
     When the shopper signs in with account "<account>" and password mode "<passwordMode>"
     Then the login form should display "<error>"

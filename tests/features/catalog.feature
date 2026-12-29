@@ -34,7 +34,7 @@ Feature: Product catalog
     Then the products should be sorted by price descending
 
   @details @data-driven @regression
-  Scenario Outline: Shopper can view product details for catalog items
+  Scenario Outline: Shopper can view details for <product>
     Given the shopper is signed in with the standard demo account
     When the shopper opens the "<product>" product
     Then the "<product>" product details should be visible

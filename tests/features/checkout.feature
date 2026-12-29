@@ -16,7 +16,7 @@ Feature: Checkout
     Then the checkout confirmation should appear
 
   @negative @data-driven @regression
-  Scenario Outline: Checkout validates mandatory customer fields
+  Scenario Outline: Checkout validation - <error>
     Given the shopper is signed in with the standard demo account
     And the shopper has "Sauce Labs Backpack" in the cart
     When the shopper starts checkout

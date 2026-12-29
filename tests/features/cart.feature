@@ -34,11 +34,11 @@ Feature: Shopping cart
     Then the product catalog should be visible
 
   @data-driven @regression
-  Scenario Outline: Different catalog products can be added to the cart
+  Scenario Outline: Shopper can add <product> to the cart
     Given the shopper is signed in with the standard demo account
     When the shopper adds the "<product>" product to the cart
     And the shopper opens the cart
-    Then the cart should contain 1 products
+    Then the cart should contain 1 product
     And the cart should contain "<product>"
 
     Examples:
@@ -46,3 +46,20 @@ Feature: Shopping cart
       | Sauce Labs Backpack     |
       | Sauce Labs Bike Light   |
       | Sauce Labs Bolt T-Shirt |
+
+  @data-driven @regression
+  Scenario Outline: Removing <removed> keeps <remaining> in the cart
+    Given the shopper is signed in with the standard demo account
+    When the shopper adds the "Sauce Labs Backpack" product to the cart
+    And the shopper adds the "Sauce Labs Bike Light" product to the cart
+    And the shopper opens the cart
+    Then the cart should contain 2 products
+    When the shopper removes "<removed>" from the cart
+    Then the cart should contain 1 product
+    And the cart should contain "<remaining>"
+    And the cart badge should show 1 item
+
+    Examples:
+      | removed               | remaining             |
+      | Sauce Labs Backpack   | Sauce Labs Bike Light |
+      | Sauce Labs Bike Light | Sauce Labs Backpack   |
